@@ -1,0 +1,3 @@
+# Diz ao Netlify para publicar só a pasta "site" (onde está o index.html do painel)
+[build]
+  publish = "site"

@@ -6,7 +6,7 @@ no backend que já existe, que junta os dados das duas fontes.
 
 ## Como ligar
 
-No arquivo `sanitapp-radar.html`, no bloco **CONFIGURAÇÃO**:
+No arquivo `site/index.html`, no bloco **CONFIGURAÇÃO**:
 
 ```js
 api: 'https://api.suaempresa.com.br/radar',
@@ -14,7 +14,7 @@ token: 'xxxx',        // opcional: vai como  Authorization: Bearer xxxx
 intervaloSeg: 5,
 ```
 
-Ou, sem editar o arquivo: `sanitapp-radar.html?api=https://api.suaempresa.com.br/radar`
+Ou, sem editar o arquivo: `index.html?api=https://api.suaempresa.com.br/radar`
 
 Sem `api` configurada, o painel roda a simulação de demonstração.
 
@@ -22,7 +22,7 @@ Sem `api` configurada, o painel roda a simulação de demonstração.
 - **HTTPS** e **CORS liberado** para o endereço de onde a TV abre o painel
   (`Access-Control-Allow-Origin`; se usar token, liberar também o cabeçalho `Authorization`).
   Se o painel for aberto direto do arquivo (`file://`), a origem chega como `null`. O ideal é hospedar o
-  `sanitapp-radar.html` no mesmo servidor da API, e aí o CORS nem é necessário.
+  `site/index.html` no mesmo servidor da API, e aí o CORS nem é necessário.
 - Responder em menos de 10 s. Se a API cair, o painel mantém os últimos dados e mostra
   "Sem conexão com a API · última atualização HH:MM".
 - Se houver token, use um token **somente leitura**: ele fica salvo no arquivo HTML.
@@ -134,5 +134,5 @@ O arquivo `api-exemplo.py` simula esse endpoint com técnicos em movimento:
 python api-exemplo.py
 ```
 
-Depois abra `http://localhost:8765/sanitapp-radar.html?api=http://localhost:8766/radar`
+Depois abra `http://localhost:8765/site/index.html?api=http://localhost:8766/radar`
 (com o painel servido por `python -m http.server 8765` na mesma pasta).
